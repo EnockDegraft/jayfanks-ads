@@ -295,7 +295,33 @@ const photoSlides: Slide[] = [
   { title: "Unrefined Shea Butter", size: "300ml", image: "/photoshoot/unrefined-shea-butter-300ml.jpg", interests: ["unrefined-shea-butter-300ml"] },
   { title: "Custom Gift Boxes", image: "/custom-gifts/fortified-butter-gift-box.jpg", interests: ["custom-gift-boxes"] },
   { title: "Custom Gift Boxes", image: "/custom-gifts/fortified-butter-gift-boxes-row.jpg", interests: ["custom-gift-boxes"] },
-  { title: "Custom Gift Boxes", image: "/custom-gifts/fortified-butter-gift-boxes-stack.jpg", interests: ["custom-gift-boxes"] }
+  { title: "Custom Gift Boxes", image: "/custom-gifts/fortified-butter-gift-boxes-stack.jpg", interests: ["custom-gift-boxes"] },
+  {
+    title: "Personalised Love Butter",
+    image: "/products/WhatsApp Image 2026-12-01 at 9.32.28 PM.jpeg",
+    interests: ["custom-gift-boxes"]
+  },
+  {
+    title: "Early Christmas Discount Fair",
+    image: "/promos/WhatsApp Image 2026-12-01 at 9.28.22 PM.jpeg",
+    interests: [...new Set([...hairCareRange, ...mmofraRange, "body-butter"])]
+  },
+  {
+    title: "Personalised Love Butter Gift Bags",
+    image: "/promos/WhatsApp Image 2026-12-01 at 9.32.27 PM (1).jpeg",
+    interests: ["custom-gift-boxes"]
+  },
+  {
+    title: "Personalised Love Butter Gift Set",
+    image: "/promos/WhatsApp Image 2026-12-01 at 9.32.27 PM.jpeg",
+    interests: ["custom-gift-boxes"]
+  },
+  {
+    title: "Ghana Export and Made in Ghana Fair",
+    image: "/promos/WhatsApp Image 2026-12-01 at 9.32.28 PM (1).jpeg",
+    interests: [...new Set([...hairCareRange, ...mmofraRange, "body-butter"])]
+  },
+  { title: "Jay Fanks", image: "/jayfanks-logo.png", interests: [] }
 ];
 
 // A typo here would open the form with nothing ticked, so fail the build instead.

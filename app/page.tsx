@@ -281,7 +281,8 @@ export default function Home() {
                     {slide.size && <> <span className="slide-size">{slide.size}</span></>}
                   </h2>
                   <button className="primary-button" type="button" onClick={() => openForm(index)}>
-                    Ask about this product <span className="button-arrow" aria-hidden="true">→</span>
+                    {slide.interests.length ? "Ask about this product" : "Explore Jay Fanks"}
+                    <span className="button-arrow" aria-hidden="true">→</span>
                   </button>
                 </div>
               </article>
