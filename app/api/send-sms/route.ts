@@ -38,11 +38,13 @@ export async function POST(request: Request) {
     let phone = typeof data.phone === "string" ? data.phone : "";
     if (customerId) {
       const sql = getDb();
-      const [customer] = await sql<{ name: string; email: string; phone: string | null; interests: string[] }[]>`
+      const [customer] = await sql<{ name: string; email: string | null; phone: string | null; interests: string[] }[]>`
         select name, email, phone, interests from customers where id = ${customerId}
       `;
       if (!customer) return jsonError(404, "Customer not found.", NO_STORE);
-      if (await isAdminEmail(customer.email)) return jsonError(403, "Admins don't receive SMS.", NO_STORE);
+      if (customer.email && await isAdminEmail(customer.email)) {
+        return jsonError(403, "Admins don't receive SMS.", NO_STORE);
+      }
       if (!phone) phone = customer.phone ?? "";
       if (!message) message = defaultMessage(customer);
     }

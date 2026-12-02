@@ -8,7 +8,7 @@ const PHONE_PATTERN = /^\+?[\d\s().-]{6,25}$/;
 
 type CustomerInput = {
   name: string;
-  email: string;
+  email: string | null;
   phone: string | null;
   interests: string[];
   consent: true;
@@ -24,19 +24,24 @@ function validate(body: unknown): CustomerInput | string {
   const data = body as Record<string, unknown>;
 
   const name = text(data.name);
+  if (data.email != null && typeof data.email !== "string") {
+    return "Please enter a valid email address.";
+  }
   const email = text(data.email).toLowerCase();
   const phone = text(data.phone);
   const interests = Array.isArray(data.interests) ? [...new Set(data.interests.map(text))] : [];
 
   if (!name) return "Please enter your name.";
   if (name.length > 100) return "Please shorten your name to 100 characters or fewer.";
-  if (!EMAIL_PATTERN.test(email) || email.length > 254) return "Please enter a valid email address.";
+  if (email && (!EMAIL_PATTERN.test(email) || email.length > 254)) {
+    return "Please enter a valid email address.";
+  }
   if (phone && !PHONE_PATTERN.test(phone)) return "Please enter a valid phone number, or leave it blank.";
   if (interests.length === 0) return "Please choose at least one product.";
   if (!interests.every((id) => interestValues.has(id))) return "Please choose products from the list.";
   if (data.consent !== true) return "Please tick the box to agree to be contacted.";
 
-  return { name, email, phone: phone || null, interests, consent: true };
+  return { name, email: email || null, phone: phone || null, interests, consent: true };
 }
 
 /** Public: the kiosk form posts here. */

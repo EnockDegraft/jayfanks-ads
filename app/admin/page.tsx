@@ -9,7 +9,7 @@ const PAGE_SIZE = 50;
 type CustomerSubmission = {
   id: string | number;
   name: string;
-  email: string;
+  email: string | null;
   phone: string | null;
   interests: string[];
   consent: boolean;
@@ -58,7 +58,7 @@ function parseCustomerResponse(value: unknown): CustomerResponse {
     if (
       (typeof customer.id !== "string" && typeof customer.id !== "number") ||
       typeof customer.name !== "string" ||
-      typeof customer.email !== "string" ||
+      (customer.email !== null && typeof customer.email !== "string") ||
       (customer.phone != null && typeof customer.phone !== "string") ||
       typeof customer.consent !== "boolean" ||
       typeof createdAt !== "string"
@@ -342,7 +342,7 @@ export default function AdminPage() {
                         <tr key={customer.id}>
                           <th className="customer-name" scope="row">{customer.name}</th>
                           <td className="customer-contact">
-                            <a href={`mailto:${customer.email}`}>{customer.email}</a>
+                            {customer.email && <a href={`mailto:${customer.email}`}>{customer.email}</a>}
                             {customer.phone && <a href={`tel:${customer.phone}`}>{customer.phone}</a>}
                           </td>
                           <td>

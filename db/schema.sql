@@ -9,6 +9,8 @@ create table if not exists customers (
   created_at  timestamptz not null default now()
 );
 
+alter table customers alter column email drop not null;
+
 create index if not exists customers_created_at_idx on customers (created_at desc);
 create index if not exists customers_email_idx on customers (email);
 

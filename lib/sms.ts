@@ -95,7 +95,7 @@ async function sendAndRecord(
   return result;
 }
 
-export type SmsCustomer = { id: string; name: string; email: string; phone: string | null; interests: string[] };
+export type SmsCustomer = { id: string; name: string; email: string | null; phone: string | null; interests: string[] };
 
 /** Product names for the SMS. Several products share a name, so the size is included. */
 function interestNames(interests: string[]): string[] {
@@ -133,7 +133,9 @@ export async function sendSubmissionSms(customer: SmsCustomer) {
 
   const msisdn = toGhanaMobile(customer.phone);
   if (!msisdn) return console.info(`SMS skipped (${label}): not a Ghana mobile number.`);
-  if (await isAdminEmail(customer.email)) return console.info(`SMS skipped (${label}): admins don't receive SMS.`);
+  if (customer.email && await isAdminEmail(customer.email)) {
+    return console.info(`SMS skipped (${label}): admins don't receive SMS.`);
+  }
 
   const sql = getDb();
   const [row] = await sql<{ id: string }[]>`

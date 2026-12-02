@@ -40,6 +40,26 @@ button { color: inherit; }
 
 .topbar { min-height: 42px; }
 
+.fullscreen-actions { display: flex; align-items: center; gap: 12px; }
+
+.fullscreen-actions [role="status"] { color: #9a412f; font-size: 12px; }
+
+.fullscreen-toggle {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.fullscreen-toggle:hover { border-color: var(--green); }
+
+.fullscreen-toggle:focus-visible { outline: 3px solid #d5b364; outline-offset: 3px; }
+
 .wordmark {
   display: block;
   width: 145px;
@@ -112,6 +132,18 @@ input:focus-visible, select:focus-visible {
   overflow: hidden;
   padding-right: 0;
   padding-left: 0;
+}
+
+.shell.form-open {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.form-open main {
+  min-height: 0;
+  padding: 12px 0;
 }
 
 .kiosk .topbar, .kiosk .footer { padding: 0 clamp(22px, 5vw, 76px); }
@@ -196,6 +228,8 @@ input:focus-visible, select:focus-visible {
 
 .form-panel {
   width: min(600px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
   justify-self: center;
   padding: clamp(26px, 5vw, 48px);
   border: 1px solid #e7e7e0;
@@ -271,7 +305,7 @@ input:focus-visible, select:focus-visible {
 
 .product-choice-list {
   display: grid;
-  max-height: 230px;
+  max-height: min(230px, 24dvh);
   overflow: auto;
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -376,16 +410,11 @@ input:focus-visible, select:focus-visible {
   animation: dialog-arrive .22s cubic-bezier(.2,.8,.2,1) both;
 }
 
-.success-mark {
-  display: grid;
-  width: 52px;
-  height: 52px;
-  place-items: center;
+.success-logo {
+  display: block;
+  width: min(145px, 45%);
+  height: auto;
   margin: 0 auto 20px;
-  border-radius: 50%;
-  background: #edf2e8;
-  color: #426344;
-  font-size: 25px;
 }
 
 .success-dialog .eyebrow { margin-bottom: 10px; }
@@ -556,12 +585,21 @@ input:focus-visible, select:focus-visible {
   h1 { max-width: 460px; font-size: clamp(42px, 11vw, 62px); }
   .primary-button { min-height: 48px; }
   .kiosk .topbar, .kiosk .footer { padding: 0 20px; }
+  .form-open .topbar, .form-open .footer { flex: 0 0 auto; }
   .kiosk main { padding: 12px 0; }
-  .form-panel { padding: 25px 20px; }
+  .form-open main { padding: 8px 0; }
+  .form-panel { padding: 20px; }
   .footer { align-items: flex-start; flex-direction: column; }
   .admin-heading { align-items: flex-start; flex-direction: column; }
   .submission-table { min-width: 850px; }
   .admin-header-actions { gap: 12px; }
+}
+
+@media (max-height: 760px) {
+  .form-open .form-intro { margin-bottom: 16px; }
+  .form-open .product-selection { margin-top: 14px; }
+  .form-open .consent { margin: 14px 0; }
+  .form-open .privacy-note { margin-top: 6px; }
 }
 
 @media (max-width: 420px) {

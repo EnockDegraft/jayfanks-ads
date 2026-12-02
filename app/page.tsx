@@ -17,6 +17,8 @@ const IDLE_RESUME_MS = 10000;
 export default function Home() {
   const [formOpen, setFormOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [fullscreenError, setFullscreenError] = useState<string | null>(null);
   const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
   const [status, setStatus] = useState<FormStatus | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -26,6 +28,13 @@ export default function Home() {
   const trackRef = useRef<HTMLElement>(null);
   // The slide in view. A ref, not state: it changes on every swipe and nothing re-renders from it.
   const currentSlideRef = useRef(0);
+
+  useEffect(() => {
+    const updateFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", updateFullscreen);
+    updateFullscreen();
+    return () => document.removeEventListener("fullscreenchange", updateFullscreen);
+  }, []);
 
   useEffect(() => {
     if (formOpen) return;
@@ -129,6 +138,20 @@ export default function Home() {
     setFormOpen(false);
   }
 
+  async function toggleFullscreen() {
+    setFullscreenError(null);
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch (error) {
+      console.error("Could not toggle full screen:", error);
+      setFullscreenError("Full screen isn't available right now.");
+    }
+  }
+
   async function submitLead(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!formRef.current?.reportValidity()) return;
@@ -190,7 +213,7 @@ export default function Home() {
   }
 
   return (
-    <div className={formOpen ? "shell" : "shell kiosk"}>
+    <div className={formOpen ? "shell form-open" : "shell kiosk"}>
       <header className="topbar">
         <a className="brand-link" href="https://jayfanks.com" aria-label="Jay Fanks home">
           <Image
@@ -203,6 +226,17 @@ export default function Home() {
             preload
           />
         </a>
+        <div className="fullscreen-actions">
+          {fullscreenError && <span role="status">{fullscreenError}</span>}
+          <button
+            className="fullscreen-toggle"
+            type="button"
+            onClick={toggleFullscreen}
+            aria-label={isFullscreen ? "Exit full screen" : "Enter full screen"}
+          >
+            {isFullscreen ? "Exit full screen" : "Full screen"}
+          </button>
+        </div>
       </header>
 
       <main>
@@ -279,14 +313,13 @@ export default function Home() {
                   />
                 </div>
                 <div className="field">
-                  <label htmlFor="email">Email address <span aria-hidden="true">*</span></label>
+                  <label htmlFor="email">Email address (optional)</label>
                   <input
                     id="email"
                     name="email"
                     type="email"
                     autoComplete="email"
                     placeholder="alex@example.com"
-                    required
                   />
                 </div>
                 <div className="field">
@@ -394,7 +427,13 @@ export default function Home() {
               }
             }}
           >
-            <div className="success-mark" aria-hidden="true">✓</div>
+            <Image
+              className="success-logo"
+              src="/jayfanks-logo.png"
+              alt="Jay Fanks"
+              width={145}
+              height={93}
+            />
             <p className="eyebrow">Submission received</p>
             <h2 id="success-title">Thank you!</h2>
             <p id="success-description">
