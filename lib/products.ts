@@ -321,6 +321,11 @@ const photoSlides: Slide[] = [
     image: "/promos/WhatsApp Image 2026-12-01 at 9.32.28 PM (1).jpeg",
     interests: [...new Set([...hairCareRange, ...mmofraRange, "body-butter"])]
   },
+  {
+    title: "Personalised Love Butter Gift Box",
+    image: "/promos/IMG_3168.PNG",
+    interests: ["custom-gift-boxes"]
+  },
   { title: "Jay Fanks", image: "/jayfanks-logo.png", interests: [] }
 ];
 
