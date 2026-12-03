@@ -326,6 +326,46 @@ const photoSlides: Slide[] = [
     image: "/promos/IMG_3168.PNG",
     interests: ["custom-gift-boxes"]
   },
+  {
+    title: "Personalised Love Butter Gift Box",
+    image: "/promos/IMG_3169.PNG",
+    interests: ["custom-gift-boxes"]
+  },
+  {
+    title: "Personalised Love Butter Gift Box",
+    image: "/promos/IMG_3170.PNG",
+    interests: ["custom-gift-boxes"]
+  },
+  {
+    title: "JJD Voice Hair Care Gift Set",
+    image: "/products/JJDVoice.jpeg",
+    interests: ["conditioner-500ml", "leave-in-conditioner-250ml", "hair-growth-oil-100ml", "hair-butter-250ml"]
+  },
+  {
+    title: "Personalised Gift Boxes",
+    image: "/products/WhatsApp Image 2026-12-03 at 8.55.42 PM.jpeg",
+    interests: ["custom-gift-boxes"]
+  },
+  {
+    title: "Christmas Gift Bags",
+    image: "/products/WhatsApp Image 2026-12-03 at 8.55.45 PM.jpeg",
+    interests: ["custom-gift-boxes"]
+  },
+  {
+    title: "Personalised Gift Box Collection",
+    image: "/products/WhatsApp Image 2026-12-03 at 8.55.49 PM.jpeg",
+    interests: ["custom-gift-boxes"]
+  },
+  {
+    title: "Christmas Gift Set",
+    image: "/products/christmas.jpeg",
+    interests: ["custom-gift-boxes", "body-butter"]
+  },
+  {
+    title: "Kojo Oppong Adjei Gift Set",
+    image: "/products/kojoOppog.jpeg",
+    interests: ["custom-gift-boxes", "body-butter-men", "hair-butter-men"]
+  },
   { title: "Jay Fanks", image: "/jayfanks-logo.png", interests: [] }
 ];
 

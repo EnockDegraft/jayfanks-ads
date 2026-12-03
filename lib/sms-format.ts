@@ -27,7 +27,8 @@ export function confirmationMessage(name: string, items: string[]): string {
     "Thank you for visiting our stands! Hope you enjoy using our product, we'll contact you soon for your feedback.",
     ...list,
     "",
-    "Contact us on 0242334770",
+    "Tell Us also what you think (https://forms.gle/gBNfregWmB99TEjQ9) and also Check our range of products (https://online.visual-paradigm.com/share/book/jay-fanks-range-of-products-1tz7svy3d3)",
+    "Contact us on 0240371188",
     "~Jayfanks Team"
   ].join("\n");
 }
